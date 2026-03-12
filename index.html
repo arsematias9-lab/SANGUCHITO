@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Una invitación para vos</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:Arial;
+overflow:hidden;
+}
+
+/* SOBRE */
+
+.envelope{
+position:relative;
+width:220px;
+height:140px;
+background:#ff4d6d;
+border-radius:8px;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+transition:transform 0.4s;
+animation:latido 2s infinite;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.flap{
+position:absolute;
+top:-70px;
+width:0;
+height:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-bottom:70px solid #ff3355;
+transform-origin:bottom;
+transition:0.7s;
+}
+
+.heart{
+font-size:35px;
+color:white;
+}
+
+/* CARTA */
+
+.letter{
+position:absolute;
+width:260px;
+height:160px;
+background:white;
+top:10px;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+font-size:22px;
+transform:translateY(0);
+transition:0.7s;
+opacity:0;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+transform:translateY(-160px);
+opacity:1;
+}
+
+/* CORAZONES */
+
+.floating-heart{
+position:absolute;
+font-size:24px;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-800px) scale(1.5);
+opacity:0;
+}
+}
+
+.sparkle{
+position:absolute;
+font-size:18px;
+animation:sparkleAnim 2s infinite;
+}
+
+@keyframes sparkleAnim{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope(this)">
+<div class="flap"></div>
+<div class="heart">💌</div>
+
+<div class="letter">
+¿Querés comer sanguchitos de miga hoy conmigo? 💖
+</div>
+
+</div>
+
+<script>
+
+function openEnvelope(el){
+el.classList.add("open");
+createHearts();
+createSparkles();
+}
+
+function createHearts(){
+
+for(let i=0;i<50;i++){
+
+let heart=document.createElement("div");
+heart.className="floating-heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+}
+
+}
+
+function createSparkles(){
+
+for(let i=0;i<20;i++){
+
+let sparkle=document.createElement("div");
+sparkle.className="sparkle";
+sparkle.innerHTML="✨";
+
+sparkle.style.left=Math.random()*100+"vw";
+sparkle.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(sparkle);
+
+setTimeout(()=>sparkle.remove(),4000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
